@@ -4,14 +4,14 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync } from 'node:fs';
-import { homedir, tmpdir } from 'node:os';
+import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
-import { REPO, ensureFixture, fixtureDir } from './harness/fixture.mjs';
+import { DEV, REPO, ensureFixture, fixtureDir } from './harness/fixture.mjs';
 import { compareSeeds } from './harness/seeds.mjs';
 
 process.env.TSOPT_NS = 'fit'; // own fixture copies: test files run in parallel
 const BIN = join(REPO, 'bin', 'ts-opt');
-const DEV_HOME = join(homedir(), '.cache', 'ts-optimize-dev', 'home');
+const DEV_HOME = join(DEV, 'home');
 const cli = (args, cwd, env = {}) => spawnSync(process.execPath, [BIN, ...args], { cwd, encoding: 'utf8', env: { ...process.env, TS_OPT_HOME: DEV_HOME, ...env } });
 const seeds = (id) => JSON.parse(readFileSync(join(fixtureDir(id), 'SEEDS.json'), 'utf8'));
 const fitJson = (dir, env) => { const r = cli(['fit', '--json', '--cwd', dir], dir, env); return { r, env: JSON.parse(r.stdout) }; };
