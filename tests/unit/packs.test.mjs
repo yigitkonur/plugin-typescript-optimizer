@@ -1,8 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, writeFileSync, existsSync, rmSync } from 'node:fs';
-import { tmpdir, homedir } from 'node:os';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { DEV } from '../harness/fixture.mjs';
 import { loadPacks, workerdInfo, frameworkEntryGlobs, routeLike, protectedPaths, processEnvPopulated } from '../../lib/detect/packs.mjs';
 import { scanManifests } from '../../lib/detect/manifests.mjs';
 
@@ -79,7 +80,7 @@ test('rpc classes located by scanning main dir', async () => {
   assert.deepEqual(v.ambient_files, ['worker-configuration.d.ts']);
 });
 
-const W = join(homedir(), '.cache/ts-optimize-dev/work');
+const W = join(DEV, 'work');
 test('F06 fixture variants', { skip: !existsSync(join(W, 'F06')) }, async () => {
   const root = join(W, 'F06');
   const mf = await scanManifests(root, false);

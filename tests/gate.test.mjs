@@ -7,8 +7,10 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
+import { DEV } from './harness/fixture.mjs';
+
 process.env.TSOPT_NS = 'gate'; // own fixture copies: test files run in parallel
-process.env.TS_OPT_HOME ||= join(process.env.HOME, '.cache', 'ts-optimize-dev', 'home');
+process.env.TS_OPT_HOME ||= join(DEV, 'home');
 const { auditFixture, cli, readRunJson, writeRunJson, runPath } = await import('./harness/fixrun.mjs');
 const { gitStatus, makeComposite, tscOf } = await import('./harness/gate-helpers.mjs');
 const { runLeg } = await import('../lib/gate/exec.mjs');
